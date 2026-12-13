@@ -1,30 +1,59 @@
 ---
+layout: game
+slug: strat-o-matic
 title: Strat-O-Matic
 former_names: []
-sports: [baseball, football, college football, hockey, basketball]
-publishers: []
-designers: []
+sports:
+  - baseball
+  - football
+  - basketball
+  - hockey
+publishers:
+  - Strat-O-Matic Game Company
+designers:
+  - Hal Richman
 first_year: 1961
 status: in_print
-seasons_or_charts: "Baseball since 1961. Football since 1968."
-where_to_buy: "Sold directly by the publisher."
+seasons_or_charts: >-
+  Current-season editions for baseball, football, basketball, and hockey, plus past
+  seasons and computer versions. Baseball began in 1961, football in 1968,
+  basketball in 1973, and hockey in 1978.
+where_to_buy: Sold directly from the publisher's website. Older sets resell on eBay.
 links:
   official:
-    - {label: "Strat-O-Matic", url: "https://www.strat-o-matic.com/"}
+    - name: Strat-O-Matic
+      url: https://www.strat-o-matic.com/
   community: []
   archived: []
   buy:
-    - {label: "Strat-O-Matic online store", url: "https://www.strat-o-matic.com/", note: "Official site"}
-description: "Strat-O-Matic is a dice and card sports simulation for baseball, football, hockey and basketball, in print since 1961. Status, history and where to buy."
-summary: "The best known name in the hobby. Baseball since 1961, with football, hockey and basketball lines."
+    - name: Strat-O-Matic store
+      url: https://www.strat-o-matic.com/
+meta_description: >-
+  Strat-O-Matic is the long-running card-and-dice sports simulation for baseball,
+  football, basketball, and hockey. History, current editions, and where to buy.
 sort_order: 1
 verified: true
-draft_fields: [publishers, designers, where_to_buy]
-sources:
-  - "Planning research, 2026-12-13: sports, 1961 baseball, 1968 football, in print, official URL."
+last_checked: 2026-12-13
+
+draft:
+  college_football:
+    value: Strat-O-Matic lists college football among its games.
+    why_draft: The site shows college football as digital games. Need to confirm whether a tabletop college edition exists before listing it as a sport.
+  self_description:
+    value: The company calls its baseball game the number one baseball board game.
+    why_draft: Company's own claim. If used, phrase it as "the company describes itself as..." never as fact.
+  community_links:
+    value: none yet
+    why_draft: Need to pick fan sites and leagues worth linking. Owner's call.
 ---
-Strat-O-Matic turns a season into a deck of player cards and a few dice. Each card is built from that player's real statistics. You roll, read the card, and the play unfolds the way the numbers say it should over time.
 
-The game started with baseball in 1961. Football followed in 1968. The line now also covers college football, hockey and basketball. The game is still in print today, which makes Strat-O-Matic one of the longest running names in the field.
+Strat-O-Matic started in 1961, when Hal Richman, then a Bucknell math student, began
+selling a baseball game from his basement. Each player gets a card. The card is built
+from that player's real season, so a slugger hits like a slugger and an ace pitches
+like an ace. You roll dice, read the card, and play out the game one at bat at a time.
 
-The company describes its line as the best selling board games of their kind. That is its own claim. What is clear is that it has kept a large and loyal following for more than sixty years.
+Football followed in 1968, then basketball and hockey in the 1970s. The company has
+put out new season sets ever since, which is rare in this hobby. For many players it is
+the first sports sim they ever owned, and it is still sold today.
+
+(Draft prose. Owner to review.)

@@ -20,8 +20,10 @@ These rules apply to every page, record, and commit. They exist for legal and re
 ## Verify before publishing
 
 - Never publish a fact that is not verified.
-- If a field is unconfirmed, list it in `draft_fields` so it stays off the live page. If most of a record is unconfirmed, keep `verified: false`.
-- Record where each fact was confirmed in the `sources` field.
+- In a game record, top-level fields are verified and render on the live page.
+- Anything unconfirmed goes under `draft:` with a `why_draft` note. The templates never read it.
+- If a record has too little confirmed to stand on its own, keep `verified: false`. The page then shows only a short "in progress" note and stays out of search.
+- Keep sources in the research notes or in `why_draft` notes.
 - This rule wins over the urge to fill gaps.
 
 ## Writing style

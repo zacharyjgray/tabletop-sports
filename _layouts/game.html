@@ -2,74 +2,66 @@
 layout: default
 ---
 {%- comment -%}
-Game page. Facts show only when verified: true, and never for a field listed in
-draft_fields. Unverified records render a short holding page (noindex, kept out
-of the sitemap by the front matter defaults in each record).
+Game page. Record convention (see RULES.md):
+- Top-level fields are verified and render.
+- Anything under `draft:` is unconfirmed and is never read by this template.
+- verified: false shows a short holding page instead of facts.
 {%- endcomment -%}
 {%- assign g = page -%}
-{%- assign d = g.draft_fields -%}
 <article class="game">
   <header>
     <p class="crumbs"><a href="{{ '/' | relative_url }}">All games</a></p>
     <h1>{{ g.title }}</h1>
-    {%- if g.disambiguation and g.verified %}<p class="disambig">{{ g.disambiguation }}</p>{% endif %}
+    {%- if g.verified and g.disambiguation %}<p class="disambig">{{ g.disambiguation }}</p>{% endif %}
     <p>{% include status-badge.html verified=g.verified status=g.status %}
       {%- for s in g.sports %} <span class="tag">{{ s }}</span>{% endfor %}</p>
   </header>
 
 {% if g.verified %}
   <dl class="facts">
-    {%- unless d contains "former_names" %}{% if g.former_names.size > 0 %}
-    <dt>Also known as</dt><dd>{{ g.former_names | join: ", " }}</dd>
-    {%- endif %}{% endunless %}
-    {%- unless d contains "publishers" %}{% if g.publishers.size > 0 %}
-    <dt>Publishers</dt><dd>{{ g.publishers | join: "; " }}</dd>
-    {%- endif %}{% endunless %}
-    {%- unless d contains "designers" %}{% if g.designers.size > 0 %}
-    <dt>Designers</dt><dd>{{ g.designers | join: ", " }}</dd>
-    {%- endif %}{% endunless %}
-    {%- unless d contains "first_year" %}{% if g.first_year %}
-    <dt>First published</dt><dd>{{ g.first_year }}</dd>
-    {%- endif %}{% endunless %}
-    {%- unless d contains "status" %}
-    <dt>Status</dt><dd>{{ site.statuses[g.status] | default: g.status }}</dd>
-    {%- endunless %}
-    {%- unless d contains "seasons_or_charts" %}{% if g.seasons_or_charts %}
-    <dt>Seasons and charts</dt><dd>{{ g.seasons_or_charts }}</dd>
-    {%- endif %}{% endunless %}
+    {%- if g.former_names.size > 0 %}<dt>Also known as</dt><dd>{{ g.former_names | join: ", " }}</dd>{% endif %}
+    {%- if g.publishers.size > 0 %}<dt>Publishers</dt><dd>{{ g.publishers | join: "; " }}</dd>{% endif %}
+    {%- if g.designers.size > 0 %}<dt>Designers</dt><dd>{{ g.designers | join: ", " }}</dd>{% endif %}
+    {%- if g.first_year %}<dt>First published</dt><dd>{{ g.first_year }}</dd>{% endif %}
+    {%- if g.status %}<dt>Status</dt><dd>{{ site.statuses[g.status] | default: g.status }}</dd>{% endif %}
+    {%- if g.seasons_or_charts %}<dt>Seasons and charts</dt><dd>{{ g.seasons_or_charts }}</dd>{% endif %}
+    {%- if g.related_games.size > 0 %}<dt>Related games</dt><dd>{% for r in g.related_games %}{{ r.name }}{% if r.note %}: {{ r.note }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>{% endif %}
   </dl>
 
-  {%- if content != "" %}
+  {%- assign body = content | strip -%}
+  {%- if body != "" %}
   <section class="writeup">
     {{ content }}
   </section>
   {%- endif %}
 
-  {%- unless d contains "where_to_buy" %}{% include buy-box.html game=g %}{% endunless %}
+  {% include buy-box.html game=g %}
 
-  {%- if g.links %}
+  {%- assign nlinks = g.links.official.size | plus: g.links.community.size | plus: g.links.archived.size -%}
+  {%- if nlinks > 0 %}
   <section class="links" aria-labelledby="links-h">
     <h2 id="links-h">Links</h2>
-    {%- unless d contains "links.official" %}{% include link-list.html heading="Official site" links=g.links.official %}{% endunless %}
-    {%- unless d contains "links.community" %}{% include link-list.html heading="Community and fan sites" links=g.links.community %}{% endunless %}
-    {%- unless d contains "links.archived" %}{% include link-list.html heading="Archived pages" links=g.links.archived archived=true %}{% endunless %}
+    {% include link-list.html heading="Official site" links=g.links.official %}
+    {% include link-list.html heading="Community and fan sites" links=g.links.community %}
+    {% include link-list.html heading="Archived pages" links=g.links.archived archived=true %}
   </section>
   {%- endif %}
 
-  {%- comment -%} schema.org structured data, verified fields only {%- endcomment -%}
+  {%- if g.last_checked %}<p class="checked">Facts last checked {{ g.last_checked | date: "%B %-d, %Y" }}.</p>{% endif %}
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Game",
     "name": {{ g.title | jsonify }},
     "url": {{ g.url | absolute_url | jsonify }},
-    "description": {{ g.description | jsonify }}
-    {%- unless d contains "former_names" %}{% if g.former_names.size > 0 %},"alternateName": {{ g.former_names | jsonify }}{% endif %}{% endunless %}
-    {%- unless d contains "publishers" %}{% if g.publishers.size > 0 %},"publisher": [{% for p in g.publishers %}{"@type": "Organization", "name": {{ p | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}{% endunless %}
-    {%- unless d contains "designers" %}{% if g.designers.size > 0 %},"author": [{% for p in g.designers %}{"@type": "Person", "name": {{ p | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}{% endunless %}
-    {%- unless d contains "first_year" %}{% if g.first_year %},"dateCreated": "{{ g.first_year }}"{% endif %}{% endunless %}
+    "description": {{ g.meta_description | default: g.description | strip | jsonify }}
+    {%- if g.former_names.size > 0 %},"alternateName": {{ g.former_names | jsonify }}{% endif %}
+    {%- if g.publishers.size > 0 %},"publisher": [{% for p in g.publishers %}{"@type": "Organization", "name": {{ p | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
+    {%- if g.designers.size > 0 %},"author": [{% for p in g.designers %}{"@type": "Person", "name": {{ p | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
+    {%- if g.first_year %},"dateCreated": "{{ g.first_year }}"{% endif %}
     {%- if g.sports.size > 0 %},"genre": {{ g.sports | jsonify }}{% endif %}
-    {%- unless d contains "links.official" %}{% if g.links.official.size > 0 %},"sameAs": [{% for l in g.links.official %}{{ l.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}{% endunless %}
+    {%- if g.links.official.size > 0 %},"sameAs": [{% for l in g.links.official %}{{ l.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
   }
   </script>
 {% else %}

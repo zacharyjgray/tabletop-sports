@@ -2,7 +2,7 @@
 <h3>{{ include.heading }}</h3>
 <ul class="link-list">
   {%- for l in include.links %}
-  <li><a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% if l.note %} <span class="note">{{ l.note }}</span>{% endif %}{% if include.archived %} <span class="note">(archived copy)</span>{% endif %}</li>
+  <li><a href="{{ l.url }}" rel="noopener">{{ l.name | default: l.label }}</a>{% if l.note %} <span class="note">{{ l.note }}</span>{% endif %}{% if include.archived %} <span class="note">(archived copy)</span>{% endif %}</li>
   {%- endfor %}
 </ul>
 {%- endif -%}

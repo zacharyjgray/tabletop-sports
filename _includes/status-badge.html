@@ -1,5 +1,5 @@
 {%- if include.verified -%}
-<span class="badge badge-{{ include.status }}">{{ site.statuses[include.status] | default: include.status }}</span>
+{%- if include.status and include.status != "" -%}<span class="badge badge-{{ include.status }}">{{ site.statuses[include.status] | default: include.status }}</span>{%- endif -%}
 {%- else -%}
 <span class="badge badge-draft">Entry in progress</span>
 {%- endif -%}

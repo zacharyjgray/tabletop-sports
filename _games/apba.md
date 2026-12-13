@@ -1,30 +1,62 @@
 ---
+layout: game
+slug: apba
 title: APBA
 former_names: []
-sports: [baseball]
-publishers: []
-designers: [J. Richard Seitz]
+sports:
+  - baseball
+  - football
+  - hockey
+  - soccer
+  - golf
+publishers:
+  - APBA Game Company
+designers:
+  - J. Richard Seitz
 first_year: 1951
 status: in_print
-seasons_or_charts: ""
-where_to_buy: "Sold directly by the publisher."
+seasons_or_charts: >-
+  New baseball season sets each year. A 2026 baseball set was announced with orders
+  expected January 2027. Current sets also exist for pro hockey, soccer, college
+  football, and golf. Older games such as basketball, bowling, and saddle racing are
+  listed as archived products.
+where_to_buy: Sold directly from the publisher's website. Older sets resell on eBay.
 links:
   official:
-    - {label: "APBA Games", url: "http://apbagames.com/"}
-  community: []
+    - name: APBA Games
+      url: http://apbagames.com/
+  community:
+    - name: Baseball Replay Journal (APBA history articles)
+      url: https://baseballreplayjournal.substack.com/p/the-name-apba
   archived: []
   buy:
-    - {label: "APBA Games", url: "http://apbagames.com/", note: "Official site"}
-description: "APBA is a tabletop baseball simulation designed by J. Richard Seitz, first published in 1951 and still in print. History, status and where to buy."
-summary: "Debuted in 1951. Often cited as the oldest tabletop baseball sim still being published."
+    - name: APBA Games store
+      url: http://apbagames.com/
+meta_description: >-
+  APBA is the dice-and-card sports simulation founded in 1951, best known for its
+  baseball game. History, current season sets, and where to buy.
 sort_order: 2
 verified: true
-draft_fields: [publishers, where_to_buy]
-sources:
-  - "Planning research, 2026-12-13: baseball, 1951, J. Richard Seitz, still published, official URL."
+last_checked: 2026-12-13
+
+draft:
+  oldest_claim:
+    value: Oldest tabletop baseball simulation still published.
+    why_draft: The brief says this, but APBA's own site does not state it and I found no source that says it outright. Keep off until sourced.
+  football_first_year:
+    value: about 1958 to 1965
+    why_draft: APBA's site calls its football game "over 60 years old." No exact year found yet.
+  name_meaning:
+    value: American Professional Baseball Association, a tabletop league Seitz started with classmates in 1931.
+    why_draft: From Wikipedia only. Confirm with APBA's own history page before use.
 ---
-APBA arrived in 1951, the work of designer J. Richard Seitz. It is often named as the oldest tabletop baseball simulation still being published.
 
-Each player is rated from real statistics. Dice decide each play, and the ratings shape the odds, so a strong hitter earns his numbers over a season.
+J. Richard Seitz founded APBA in 1951 in Lancaster, Pennsylvania, building on a
+tabletop baseball game he had played since his youth. The idea is simple. Each player
+card holds a set of numbers drawn from real stats. Roll the dice, find the number on the
+card, and look up the result on the game board.
 
-For many fans, APBA was the first way to manage a real roster from their kitchen table. It remains in print today.
+Baseball is still the heart of the line, with a fresh season set every year. APBA has
+also made football, hockey, soccer, and golf, and it now runs out of Alpharetta, Georgia.
+
+(Draft prose. Owner to review.)

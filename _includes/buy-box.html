@@ -10,7 +10,7 @@ tagged links here (one place) rather than editing each game file.
   {%- if g.links.buy.size > 0 %}
   <ul class="link-list">
     {%- for l in g.links.buy %}
-    <li><a href="{{ l.url }}" rel="nofollow noopener{% if site.affiliates_enabled %} sponsored{% endif %}">{{ l.label }}</a>{% if l.note %} <span class="note">{{ l.note }}</span>{% endif %}</li>
+    <li><a href="{{ l.url }}" rel="nofollow noopener{% if site.affiliates_enabled %} sponsored{% endif %}">{{ l.name | default: l.label }}</a></li>{% comment %} buy-link notes are internal, not shown {% endcomment %}
     {%- endfor %}
   </ul>
   {%- endif %}

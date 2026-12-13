@@ -37,7 +37,6 @@ defaults:
       layout: game
 
 plugins:
-  - jekyll-seo-tag
   - jekyll-sitemap
 
 exclude:

@@ -1,21 +1,23 @@
 ---
+layout: game
+slug: diceball
 title: "DICEBALL"
 former_names: []
-sports: [baseball]
+sports:
+  - baseball
 publishers: []
 designers: []
 first_year:
-status: in_print
-seasons_or_charts: ""
-where_to_buy: ""
+status:
 links: {official: [], community: [], archived: [], buy: []}
-description: "DICEBALL is a tabletop sports simulation game. This directory entry is being researched."
-summary: ""
+meta_description: "DICEBALL is a tabletop sports simulation game. This entry is being researched."
 sort_order: 30
 verified: false
-draft_fields: []
-sources:
-  - "Owner's own game. Listed on Wikipedia's list of baseball tabletop games. Owner to supply facts."
 noindex: true
 sitemap: false
+
+draft:
+  notes:
+    value: "The owner's own game. Listed on Wikipedia's list of baseball tabletop games. Owner to supply facts."
+    why_draft: Not yet checked.
 ---

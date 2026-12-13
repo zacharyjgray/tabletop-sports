@@ -1,21 +1,23 @@
 ---
+layout: game
+slug: hockey-blast-pro
 title: "Hockey Blast Pro"
 former_names: []
-sports: [hockey]
-publishers: [PLAAY Games]
+sports:
+  - hockey
+publishers: []
 designers: []
 first_year:
-status: in_print
-seasons_or_charts: ""
-where_to_buy: ""
+status:
 links: {official: [], community: [], archived: [], buy: []}
-description: "Hockey Blast Pro is a tabletop sports simulation game. This directory entry is being researched."
-summary: ""
+meta_description: "Hockey Blast Pro is a tabletop sports simulation game. This entry is being researched."
 sort_order: 20
 verified: false
-draft_fields: []
-sources:
-  - "Brief honorable mention: PLAAY, current. CONFIRM."
 noindex: true
 sitemap: false
+
+draft:
+  notes:
+    value: "PLAAY Games, current (brief)."
+    why_draft: Not yet checked.
 ---

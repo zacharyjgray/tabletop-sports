@@ -34,6 +34,7 @@ scripts:
       {%- for st in site.statuses %}
       <option value="{{ st[0] }}">{{ st[1] }}</option>
       {%- endfor %}
+      <option value="draft">Entry in progress</option>
     </select>
   </div>
   <p class="count" aria-live="polite"></p>
@@ -42,21 +43,21 @@ scripts:
 <ul class="game-list">
 {%- for g in games %}
   {%- if g.verified -%}
-    {%- capture search_text -%}{{ g.title }} {{ g.former_names | join: " " }} {% unless g.draft_fields contains "publishers" %}{{ g.publishers | join: " " }}{% endunless %} {% unless g.draft_fields contains "designers" %}{{ g.designers | join: " " }}{% endunless %}{%- endcapture -%}
+    {%- capture search_text -%}{{ g.title }} {{ g.former_names | join: " " }} {{ g.publishers | join: " " }} {{ g.designers | join: " " }}{%- endcapture -%}
   {%- else -%}
     {%- capture search_text -%}{{ g.title }}{%- endcapture -%}
   {%- endif %}
   <li class="game-card"
       data-sports="{% for s in g.sports %}{{ s | slugify }} {% endfor %}"
-      data-status="{% if g.verified %}{{ g.status }}{% else %}draft{% endif %}"
+      data-status="{% if g.verified %}{{ g.status | default: 'unknown' }}{% else %}draft{% endif %}"
       data-search="{{ search_text | downcase | escape }}">
     <h2><a href="{{ g.url | relative_url }}">{{ g.title }}</a></h2>
     <p class="meta">
       {% include status-badge.html verified=g.verified status=g.status %}
       {%- for s in g.sports %} <span class="tag">{{ s }}</span>{% endfor %}
-      {%- if g.verified %}{% unless g.draft_fields contains "first_year" %}{% if g.first_year %} <span class="year">Since {{ g.first_year }}</span>{% endif %}{% endunless %}{% endif %}
+      {%- if g.verified and g.first_year %} <span class="year">Since {{ g.first_year }}</span>{% endif %}
     </p>
-    {%- if g.verified and g.summary %}<p>{{ g.summary }}</p>{% endif %}
+    {%- if g.verified %}{% assign blurb = g.summary | default: g.meta_description %}{% if blurb %}<p>{{ blurb }}</p>{% endif %}{% endif %}
   </li>
 {%- endfor %}
 </ul>

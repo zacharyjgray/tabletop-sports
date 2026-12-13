@@ -1,21 +1,23 @@
 ---
+layout: game
+slug: replay-baseball
 title: "Replay Baseball"
 former_names: []
-sports: [baseball]
+sports:
+  - baseball
 publishers: []
 designers: []
 first_year:
-status: in_print
-seasons_or_charts: ""
-where_to_buy: ""
+status:
 links: {official: [], community: [], archived: [], buy: []}
-description: "Replay Baseball is a tabletop sports simulation game. This directory entry is being researched."
-summary: ""
+meta_description: "Replay Baseball is a tabletop sports simulation game. This entry is being researched."
 sort_order: 6
 verified: false
-draft_fields: []
-sources:
-  - "Brief: long-running, active. CONFIRM everything."
 noindex: true
 sitemap: false
+
+draft:
+  notes:
+    value: "Replay Publishing, replaybb.com. Developed by Norm Roth and John Brodak, first published 1973, revived 1998 (Wikipedia only). Current activity unconfirmed."
+    why_draft: Not yet checked.
 ---

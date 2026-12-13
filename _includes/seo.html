@@ -1,0 +1,12 @@
+{%- comment -%} Per-page SEO tags. Reads meta_description (game records) or description. {%- endcomment -%}
+{%- assign desc = page.meta_description | default: page.description | default: site.description | strip | strip_newlines -%}
+{%- if page.url == "/" -%}{%- assign t = page.title | default: site.title -%}{%- else -%}{%- capture t -%}{{ page.title }} | {{ site.title }}{%- endcapture -%}{%- endif -%}
+<title>{{ t | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary">
