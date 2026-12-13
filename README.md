@@ -11,6 +11,8 @@ Read [RULES.md](RULES.md) before adding or editing anything.
 3. Put only confirmed facts in top-level fields. Put anything unconfirmed under `draft:` with a `why_draft` note. Drafts never render.
 4. Keep `verified: false` until there is enough confirmed to show. Unverified entries show a short "in progress" page, are marked `noindex`, and stay out of the sitemap. When verified, set `verified: true` and delete the `noindex` and `sitemap` lines.
 
+5. Optional: add a card image. Save a 1200 x 900 JPEG (4:3) to `assets/images/games/<slug>.jpg` and set `image`, `image_alt`, and `image_credit`. Without one, the card shows a colored placeholder with the title. See the image rules in RULES.md.
+
 No template changes are needed to add a game.
 
 ## How it fits together

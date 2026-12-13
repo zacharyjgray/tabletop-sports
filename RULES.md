@@ -17,6 +17,13 @@ These rules apply to every page, record, and commit. They exist for legal and re
 - For dead sites, link to the specific Wayback Machine capture. Linking is fine. Hosting a copy is not.
 - Host someone's actual content only with that person's written permission, and credit them clearly when you do.
 
+## Images
+
+- Use only photos you took yourself, or images you have written permission to use.
+- Never copy box art, scans, or photos from another website, store listing, or BoardGameGeek.
+- Record who made each image and the permission in `image_credit`.
+- Card images are 4 wide by 3 tall. Save them at 1200 x 900 pixels in `assets/images/games/`.
+
 ## Verify before publishing
 
 - Never publish a fact that is not verified.

@@ -20,6 +20,9 @@ links:
   archived: []            # Specific Wayback capture URLs only, never copies
   buy: []                 # No affiliate codes yet
 disambiguation:           # Optional, if the name is shared with something else
+image:                    # Card header image, e.g. /assets/images/games/<slug>.jpg (4:3, 1200x900 px)
+image_alt:                # Short description of the photo for screen readers
+image_credit:             # Who took it, and the permission. Required unless it is the owner's own photo.
 meta_description:         # One sentence for search results, about 150 characters
 summary:                  # Optional homepage blurb. Falls back to meta_description.
 sort_order: 100           # Lower numbers list first on the homepage

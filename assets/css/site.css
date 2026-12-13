@@ -30,7 +30,21 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; margin: .5rem 0; }
            border-radius: 6px; background: var(--bg); color: var(--ink); }
 .count { margin: 0; color: var(--muted); flex-basis: 100%; }
 .game-list { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
-.game-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.game-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+             display: flex; flex-direction: column; position: relative; }
+.card-body { padding: 1rem; }
+/* Card header image: always 4 wide by 3 tall. Photos are cropped to fit. */
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.card-img-placeholder { display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center;
+             font-weight: 700; font-size: 1.5rem; line-height: 1.2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+             background: linear-gradient(135deg, #2f5d46, #1c3a2b); }
+.card-img-placeholder.sport-baseball   { background: linear-gradient(135deg, #8a3b2e, #4f1f18); }
+.card-img-placeholder.sport-football   { background: linear-gradient(135deg, #2f5d46, #173326); }
+.card-img-placeholder.sport-basketball { background: linear-gradient(135deg, #b06a1f, #6b3c0c); }
+.card-img-placeholder.sport-hockey     { background: linear-gradient(135deg, #2c4f7c, #162a45); }
+/* Make the whole card clickable through the title link. */
+.game-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.game-card:hover { border-color: var(--accent); }
 .game-card[hidden] { display: none; }
 .game-card h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
 .game-card p { margin: .4rem 0 0; }
@@ -54,3 +68,6 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; margin: .5rem 0; }
 .holding { background: var(--card); border-left: 4px solid var(--draft); padding: .75rem 1rem; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 1rem 0 2rem; }
 .checked { color: var(--muted); font-size: .9rem; }
+.game-img { margin: 0 0 1.25rem; max-width: 36rem; }
+.game-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.game-img figcaption { color: var(--muted); font-size: .85rem; margin-top: .35rem; }

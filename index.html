@@ -51,6 +51,12 @@ scripts:
       data-sports="{% for s in g.sports %}{{ s | slugify }} {% endfor %}"
       data-status="{% if g.verified %}{{ g.status | default: 'unknown' }}{% else %}draft{% endif %}"
       data-search="{{ search_text | downcase | escape }}">
+    {%- if g.image %}
+    <img class="card-img" src="{{ g.image | relative_url }}" alt="{{ g.image_alt | default: '' | escape }}" width="800" height="600" loading="lazy">
+    {%- else %}
+    <div class="card-img card-img-placeholder sport-{{ g.sports.first | slugify }}" aria-hidden="true"><span>{{ g.title }}</span></div>
+    {%- endif %}
+    <div class="card-body">
     <h2><a href="{{ g.url | relative_url }}">{{ g.title }}</a></h2>
     <p class="meta">
       {% include status-badge.html verified=g.verified status=g.status %}
@@ -58,6 +64,7 @@ scripts:
       {%- if g.verified and g.first_year %} <span class="year">Since {{ g.first_year }}</span>{% endif %}
     </p>
     {%- if g.verified %}{% assign blurb = g.summary | default: g.meta_description %}{% if blurb %}<p>{{ blurb }}</p>{% endif %}{% endif %}
+    </div>
   </li>
 {%- endfor %}
 </ul>

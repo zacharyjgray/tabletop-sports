@@ -18,6 +18,12 @@ Game page. Record convention (see RULES.md):
   </header>
 
 {% if g.verified %}
+  {%- if g.image %}
+  <figure class="game-img">
+    <img src="{{ g.image | relative_url }}" alt="{{ g.image_alt | default: '' | escape }}" width="1200" height="900">
+    {%- if g.image_credit %}<figcaption>{{ g.image_credit }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
   <dl class="facts">
     {%- if g.former_names.size > 0 %}<dt>Also known as</dt><dd>{{ g.former_names | join: ", " }}</dd>{% endif %}
     {%- if g.publishers.size > 0 %}<dt>Publishers</dt><dd>{{ g.publishers | join: "; " }}</dd>{% endif %}
