@@ -1,0 +1,50 @@
+# Site settings. PLACEHOLDER values are marked; confirm before launch.
+title: Tabletop Sports Sim Directory   # PLACEHOLDER: site name not chosen yet
+description: >-
+  A directory of tabletop statistical sports simulation games. Facts, status,
+  and where to find each game, written and checked by hand.
+author: Dr Gray                      # PLACEHOLDER: confirm byline
+url: "https://zacharyjgray.github.io"   # Change if a custom domain is added
+baseurl: "/tabletop-sports"            # Set to "" with a custom domain
+lang: en
+
+# Contact for author outreach. Leave empty until the owner picks a method.
+contact_email: ""                    # PLACEHOLDER
+contact_form_url: ""                 # PLACEHOLDER (optional, e.g. a Tally form)
+
+# Monetization hooks. Off until real codes exist. Do not add codes yet.
+affiliates_enabled: false
+email_signup_enabled: false
+email_signup_url: ""
+
+# Status labels used on the index and game pages.
+statuses:
+  in_print: In print
+  community_maintained: Community maintained
+  dormant: Dormant
+  defunct: Defunct
+
+collections:
+  games:
+    output: true
+    permalink: /games/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: games
+    values:
+      layout: game
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - RULES.md
+  - README.md
+  - CONTRIBUTING.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates
+  - vendor

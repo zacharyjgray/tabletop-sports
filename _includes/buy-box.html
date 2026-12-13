@@ -1,0 +1,18 @@
+{%- comment -%}
+Where-to-buy block. Plain links today. When affiliates_enabled is true, swap in
+tagged links here (one place) rather than editing each game file.
+{%- endcomment -%}
+{%- assign g = include.game -%}
+{%- if g.where_to_buy != "" and g.where_to_buy or g.links.buy.size > 0 -%}
+<section class="buy" aria-labelledby="buy-h">
+  <h2 id="buy-h">Where to buy</h2>
+  {%- if g.where_to_buy %}<p>{{ g.where_to_buy }}</p>{% endif -%}
+  {%- if g.links.buy.size > 0 %}
+  <ul class="link-list">
+    {%- for l in g.links.buy %}
+    <li><a href="{{ l.url }}" rel="nofollow noopener{% if site.affiliates_enabled %} sponsored{% endif %}">{{ l.label }}</a>{% if l.note %} <span class="note">{{ l.note }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+{%- endif -%}

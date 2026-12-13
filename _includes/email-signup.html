@@ -1,0 +1,6 @@
+{%- comment -%}
+Email capture hook. Renders nothing until email_signup_enabled is true in _config.yml.
+{%- endcomment -%}
+{%- if site.email_signup_enabled and site.email_signup_url != "" -%}
+<p class="signup"><a href="{{ site.email_signup_url }}">Get updates by email</a></p>
+{%- endif -%}

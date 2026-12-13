@@ -1,0 +1,63 @@
+---
+layout: default
+title: Tabletop Sports Simulation Games Directory
+description: Find tabletop statistical sports simulation games like Strat-O-Matic, APBA, Statis Pro and Paydirt. Status, publishers, and where to buy, checked by hand.
+scripts:
+  - /assets/js/filter.js
+---
+{%- assign games = site.games | sort: "sort_order" -%}
+{%- assign all_sports = "" | split: "" -%}
+{%- for g in games %}{% assign all_sports = all_sports | concat: g.sports %}{% endfor -%}
+{%- assign all_sports = all_sports | uniq | sort -%}
+
+<h1>Tabletop sports simulation games</h1>
+<p class="lede">Dice, cards, and charts that replay real seasons. This directory lists the games, who makes them now, and where to find them.</p>
+
+<form class="filters" role="search" aria-label="Filter games" hidden>
+  <div class="field">
+    <label for="f-q">Search</label>
+    <input id="f-q" type="search" name="q" placeholder="Title, publisher, designer">
+  </div>
+  <div class="field">
+    <label for="f-sport">Sport</label>
+    <select id="f-sport" name="sport">
+      <option value="">All sports</option>
+      {%- for s in all_sports %}
+      <option value="{{ s | slugify }}">{{ s | capitalize }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-status">Status</label>
+    <select id="f-status" name="status">
+      <option value="">Any status</option>
+      {%- for st in site.statuses %}
+      <option value="{{ st[0] }}">{{ st[1] }}</option>
+      {%- endfor %}
+    </select>
+  </div>
+  <p class="count" aria-live="polite"></p>
+</form>
+
+<ul class="game-list">
+{%- for g in games %}
+  {%- if g.verified -%}
+    {%- capture search_text -%}{{ g.title }} {{ g.former_names | join: " " }} {% unless g.draft_fields contains "publishers" %}{{ g.publishers | join: " " }}{% endunless %} {% unless g.draft_fields contains "designers" %}{{ g.designers | join: " " }}{% endunless %}{%- endcapture -%}
+  {%- else -%}
+    {%- capture search_text -%}{{ g.title }}{%- endcapture -%}
+  {%- endif %}
+  <li class="game-card"
+      data-sports="{% for s in g.sports %}{{ s | slugify }} {% endfor %}"
+      data-status="{% if g.verified %}{{ g.status }}{% else %}draft{% endif %}"
+      data-search="{{ search_text | downcase | escape }}">
+    <h2><a href="{{ g.url | relative_url }}">{{ g.title }}</a></h2>
+    <p class="meta">
+      {% include status-badge.html verified=g.verified status=g.status %}
+      {%- for s in g.sports %} <span class="tag">{{ s }}</span>{% endfor %}
+      {%- if g.verified %}{% unless g.draft_fields contains "first_year" %}{% if g.first_year %} <span class="year">Since {{ g.first_year }}</span>{% endif %}{% endunless %}{% endif %}
+    </p>
+    {%- if g.verified and g.summary %}<p>{{ g.summary }}</p>{% endif %}
+  </li>
+{%- endfor %}
+</ul>
+<p class="no-results" hidden>No games match those filters.</p>
